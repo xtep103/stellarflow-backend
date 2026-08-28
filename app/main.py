@@ -149,6 +149,8 @@ async def latency_status() -> JSONResponse:
 try:
     from app.adapters.anchor import router as anchor_router
 
+import utils.transport
+import utils.session
     app.include_router(anchor_router, prefix="/webhook", tags=["Webhooks"])
 except ImportError:
     pass
